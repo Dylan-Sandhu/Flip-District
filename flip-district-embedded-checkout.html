@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Flip District Membership</title>
+    <meta name="description" content="Complete your Flip District membership. Join the UK's premier reselling community.">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+            background: #0a0a0f;
+            color: #ffffff;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 20, 147, 0.1);
+            padding: 20px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff1493, #8a2be2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .security-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .security-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #a0a0b8;
+            font-size: 0.9rem;
+        }
+
+        .security-badge svg {
+            width: 20px;
+            height: 20px;
+            fill: #00ff88;
+        }
+
+        /* Main Layout */
+        .checkout-container {
+            max-width: 1400px;
+            margin: 100px auto 40px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+
+        /* Checkout Frame Section */
+        .checkout-main {
+            background: #151520;
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .checkout-header {
+            margin-bottom: 30px;
+        }
+
+        .checkout-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .checkout-subtitle {
+            color: #a0a0b8;
+        }
+
+        /* Iframe Container */
+        .iframe-container {
+            background: #1a1a2e;
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255, 20, 147, 0.1);
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .checkout-iframe {
+            width: 100%;
+            height: 600px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+        }
+
+        /* Loading State */
+        .loading-state {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 0;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 20, 147, 0.1);
+            border-top-color: #ff1493;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: #a0a0b8;
+        }
+
+        /* Sidebar */
+        .checkout-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        /* Summary Card */
+        .summary-card {
+            background: #151520;
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+        }
+
+        .live-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #00ff88;
+            font-size: 0.85rem;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #00ff88;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Pricing */
+        .price-section {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #ff1493, #8a2be2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .price-period {
+            color: #a0a0b8;
+            font-size: 0.9rem;
+        }
+
+        .offer-badge {
+            display: inline-block;
+            background: rgba(255, 20, 147, 0.1);
+            border: 1px solid rgba(255, 20, 147, 0.3);
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: #ff1493;
+            margin-top: 10px;
+        }
+
+        /* Features List */
+        .features-list {
+            list-style: none;
+            padding: 20px 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            color: #a0a0b8;
+            font-size: 0.95rem;
+        }
+
+        .check {
+            color: #00ff88;
+            flex-shrink: 0;
+        }
+
+        /* Trust Card */
+        .trust-card {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.05), rgba(0, 255, 136, 0.02));
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .trust-items {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            text-align: center;
+        }
+
+        .trust-item {
+            padding: 10px;
+        }
+
+        .trust-icon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .trust-label {
+            color: #a0a0b8;
+            font-size: 0.8rem;
+        }
+
+        /* Urgency Card */
+        .urgency-card {
+            background: linear-gradient(135deg, rgba(255, 20, 147, 0.1), rgba(138, 43, 226, 0.1));
+            border: 1px solid rgba(255, 20, 147, 0.2);
+            text-align: center;
+        }
+
+        .urgency-label {
+            color: #a0a0b8;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .countdown {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ff1493;
+            margin: 10px 0;
+        }
+
+        .urgency-note {
+            color: #a0a0b8;
+            font-size: 0.85rem;
+        }
+
+        /* Fallback Button */
+        .fallback-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        .fallback-text {
+            color: #a0a0b8;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .fallback-btn {
+            display: inline-block;
+            color: #ff1493;
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 1px solid rgba(255, 20, 147, 0.3);
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .fallback-btn:hover {
+            background: rgba(255, 20, 147, 0.1);
+            border-color: #ff1493;
+        }
+
+        /* Mobile */
+        @media (max-width: 1024px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+
+            .checkout-sidebar {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .security-info {
+                display: none;
+            }
+
+            .checkout-main {
+                padding: 20px;
+            }
+
+            .iframe-container {
+                padding: 15px;
+                min-height: 500px;
+            }
+
+            .checkout-iframe {
+                height: 500px;
+            }
+
+            .trust-items {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <a href="/" class="logo">FLIP DISTRICT</a>
+            <div class="security-info">
+                <div class="security-badge">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
+                    </svg>
+                    <span>Secure Checkout</span>
+                </div>
+                <div class="security-badge">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                    </svg>
+                    <span>SSL Protected</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="checkout-container">
+        <!-- Checkout Section with Iframe -->
+        <main class="checkout-main">
+            <div class="checkout-header">
+                <h1 class="checkout-title">Complete Your Membership</h1>
+                <p class="checkout-subtitle">Join the UK's premier reselling community with instant access</p>
+            </div>
+
+            <!-- Whop Checkout Iframe -->
+            <div class="iframe-container">
+                <div class="loading-state">
+                    <div class="spinner"></div>
+                    <p class="loading-text">Loading secure checkout...</p>
+                </div>
+                
+                <!-- Whop Embedded Checkout -->
+                <iframe 
+                    id="whop-checkout"
+                    class="checkout-iframe"
+                    src="https://whop.com/checkout/embed?planId=prod_2BfS3fV8ile0k&buttonTheme=dark&hideCard=false"
+                    allow="payment"
+                    onload="hideLoader()"
+                    onerror="showFallback()">
+                </iframe>
+            </div>
+
+            <!-- Fallback Option -->
+            <div class="fallback-section">
+                <p class="fallback-text">Having trouble? You can also checkout directly:</p>
+                <a href="https://whop.com/checkout/?planId=prod_2BfS3fV8ile0k" 
+                   target="_blank" 
+                   class="fallback-btn">
+                    Open Checkout in New Tab →
+                </a>
+            </div>
+        </main>
+
+        <!-- Sidebar -->
+        <aside class="checkout-sidebar">
+            <!-- Order Summary -->
+            <div class="summary-card">
+                <div class="card-header">
+                    <h2 class="card-title">Order Summary</h2>
+                    <div class="live-badge">
+                        <span class="live-dot"></span>
+                        <span>LIVE</span>
+                    </div>
+                </div>
+
+                <div class="price-section">
+                    <div class="price">£34.99</div>
+                    <div class="price-period">per month</div>
+                    <div class="offer-badge">LAUNCH PRICE</div>
+                </div>
+
+                <ul class="features-list">
+                    <li class="feature-item">
+                        <span class="check">✓</span>
+                        <span>200+ sites monitored 24/7</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="check">✓</span>
+                        <span>Instant Discord alerts</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="check">✓</span>
+                        <span>Weekly profit calendars</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="check">✓</span>
+                        <span>Automated checkout services</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="check">✓</span>
+                        <span>Expert community & mentoring</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="check">✓</span>
+                        <span>Success guides & tutorials</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Trust Signals -->
+            <div class="summary-card trust-card">
+                <div class="trust-items">
+                    <div class="trust-item">
+                        <div class="trust-icon">⚡</div>
+                        <div class="trust-label">Instant<br>Access</div>
+                    </div>
+                    <div class="trust-item">
+                        <div class="trust-icon">🔄</div>
+                        <div class="trust-label">Cancel<br>Anytime</div>
+                    </div>
+                    <div class="trust-item">
+                        <div class="trust-icon">💚</div>
+                        <div class="trust-label">7-Day<br>Guarantee</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Urgency Timer -->
+            <div class="summary-card urgency-card">
+                <div class="urgency-label">Launch price ends in:</div>
+                <div class="countdown" id="countdown">23:59:59</div>
+                <div class="urgency-note">Then £49.99/month</div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        // Hide loader when iframe loads
+        function hideLoader() {
+            const loader = document.querySelector('.loading-state');
+            if (loader) {
+                loader.style.display = 'none';
+            }
+            console.log('Whop checkout loaded successfully');
+        }
+
+        // Show fallback if iframe fails
+        function showFallback() {
+            console.log('Iframe loading issue - fallback available');
+            const container = document.querySelector('.iframe-container');
+            container.innerHTML = `
+                <div style="text-align: center; padding: 40px;">
+                    <p style="color: #a0a0b8; margin-bottom: 20px;">
+                        The embedded checkout couldn't load. Please use the button below:
+                    </p>
+                    <a href="https://whop.com/checkout/?planId=prod_2BfS3fV8ile0k" 
+                       target="_blank"
+                       style="display: inline-block; padding: 15px 40px; 
+                              background: linear-gradient(90deg, #ff1493, #8a2be2); 
+                              color: white; text-decoration: none; border-radius: 50px; 
+                              font-weight: 600; font-size: 1.1rem;">
+                        Continue to Checkout →
+                    </a>
+                </div>
+            `;
+        }
+
+        // Countdown Timer
+        function startCountdown() {
+            let hours = 23;
+            let minutes = 59;
+            let seconds = 59;
+            
+            const updateDisplay = () => {
+                seconds--;
+                if (seconds < 0) {
+                    seconds = 59;
+                    minutes--;
+                    if (minutes < 0) {
+                        minutes = 59;
+                        hours--;
+                        if (hours < 0) {
+                            hours = 23;
+                        }
+                    }
+                }
+                
+                const display = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                const countdownEl = document.getElementById('countdown');
+                if (countdownEl) {
+                    countdownEl.textContent = display;
+                }
+            };
+            
+            setInterval(updateDisplay, 1000);
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            startCountdown();
+            
+            // Check iframe loading after timeout
+            setTimeout(() => {
+                const iframe = document.getElementById('whop-checkout');
+                if (iframe && !iframe.contentWindow) {
+                    console.log('Iframe may be blocked - showing fallback option');
+                }
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
